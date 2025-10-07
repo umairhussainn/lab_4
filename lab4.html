@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Column Grid Layout</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f8f8;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+h1 {
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 15px;
+}
+
+/* Box styles */
+.box {
+  color: white;
+  font-weight: bold;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Different color groups */
+.blue { background-color: blue; }
+.red { background-color: red; }
+.green { background-color: green; }
+.purple { background-color: purple; }
+
+/* Column span classes */
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-12 { grid-column: span 12; }
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .col-3, .col-4, .col-6, .col-12 {
+    grid-column: span 6;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>12 Column Grid Layout</h1>
+
+  <div class="grid">
+    <!-- 3 column boxes -->
+    <div class="box blue col-3">3 Columns</div>
+    <div class="box blue col-3">3 Columns</div>
+    <div class="box blue col-3">3 Columns</div>
+    <div class="box blue col-3">3 Columns</div>
+
+    <!-- 4 column boxes -->
+    <div class="box red col-4">4 Columns</div>
+    <div class="box red col-4">4 Columns</div>
+    <div class="box red col-4">4 Columns</div>
+
+    <!-- 6 column boxes -->
+    <div class="box green col-6">6 Columns</div>
+    <div class="box green col-6">6 Columns</div>
+
+    <!-- 12 column box -->
+    <div class="box purple col-12">12 Columns (Full Width)</div>
+  </div>
+</div>
+</body>
+</html>
